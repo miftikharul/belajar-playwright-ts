@@ -29,19 +29,12 @@ test("TC-CART-002 - Verify cart product information", async ({ page }) => {
 
 // TC-CART-003 - Verify product quantity in cart
 test("TC-CART-003 - Verify product quantity in cart", async ({ page }) => {
-  await page.goto("https://automationexercise.com/products");
-
-  await page.locator(".product-image-wrapper")
-    .filter({ hasText: "Blue Top" })
-    .getByRole("link", { name: /View Product/i })
-    .click();
-
-  await expect(page).toHaveURL(/product_details/);
-
+  await page.goto("https://automationexercise.com/product_details/1");
+  await expect(page).toHaveURL(/product_details\/1/);
+  await expect(page.locator("#quantity")).toBeVisible();
   await page.locator("#quantity").fill("3");
   await page.getByRole("button", { name: "Add to cart" }).click();
   await page.getByRole("link", { name: "View Cart" }).click();
-
   await expect(page.locator("#product-1 .cart_quantity")).toHaveText("3");
   await expect(page.locator("#product-1 .cart_total")).toHaveText("Rs. 1500");
 });

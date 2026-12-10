@@ -2,14 +2,8 @@ import { test, expect } from "@playwright/test";
 
 // TC-PD-001 - Verify product detail information
 test("TC-PD-001 - Verify product detail information", async ({ page }) => {
-  await page.goto("https://automationexercise.com/products");
-
-  await page
-    .locator(".product-image-wrapper")
-    .filter({ hasText: "Blue Top" })
-    .getByRole("link", { name: /View Product/i })
-    .click();
-
+  await page.goto("https://automationexercise.com/products", {waitUntil: "domcontentloaded",});
+  await page.locator(".product-image-wrapper").filter({ hasText: "Blue Top" }).getByRole("link", { name: /View Product/i }).click();
   await expect(page).toHaveURL(/product_details/);
   await expect(page.getByText("Blue Top").first()).toBeVisible();
   await expect(page.getByText("Rs. 500").first()).toBeVisible();
@@ -38,20 +32,16 @@ test("TC-PD-002 - Verify product quantity", async ({ page }) => {
 
 // TC-PD-003 - Add product to cart
 test("TC-PD-003 - Add product to cart", async ({ page }) => {
-  await page.goto("https://automationexercise.com/products");
-
-  await page
-    .locator(".product-image-wrapper")
-    .filter({ hasText: "Blue Top" })
-    .getByRole("link", { name: /View Product/i })
-    .click();
-
+  await page.goto("https://automationexercise.com/products", {waitUntil: "domcontentloaded",});
+  await page.locator(".product-image-wrapper").filter({ hasText: "Blue Top" }).getByRole("link", { name: /View Product/i }).click();
+  await expect(page).toHaveURL(/product_details/);
+  await expect(page.getByText("Blue Top").first()).toBeVisible();
+  console.log("Current URL:", page.url());
+  await expect(page).toHaveURL(/product_details/);
+  console.log("Quantity count:",await page.locator("#quantity").count());
   await page.locator("#quantity").fill("2");
   await page.getByRole("button", { name: "Add to cart" }).click();
-
-  await expect(
-    page.getByText("Your product has been added to cart."),
-  ).toBeVisible();
+  await expect(page.getByText("Your product has been added to cart.")).toBeVisible();
 });
 
 // TC-PD-004 - Verify product in cart
